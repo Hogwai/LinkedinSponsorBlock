@@ -455,6 +455,17 @@ describe('matchReason (diagnostics)', () => {
         expect(reason.selector).toContain('h2 + div');
     });
 
+    it('reports the structural selector for an author-row Follow div[role="button"] control', () => {
+        const post = mount(
+            '<div data-lazy-mount-id="r4b"><h2>Post du fil d’actualité</h2>' +
+                '<div class="author-row"><div role="button" tabindex="0" componentkey="auto-component-1" aria-label="Suivre X">' +
+                '<div><p componentkey="auto-component-1"><span><span>Suivre X</span></span></p></div></div></div></div>',
+        );
+        const reason = detection.matchReason(post, modern('suggested'));
+        expect(reason.kind).toBe('child-selector');
+        expect(reason.selector).toContain('h2 + div');
+    });
+
     it('returns null when nothing matches', () => {
         const post = mount(
             '<div data-lazy-mount-id="r5"><p componentkey="k5">Just an organic post</p></div>',
