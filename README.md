@@ -1,7 +1,7 @@
 # Feed Sponsor Block
 
 > [!IMPORTANT]
-> The Chrome extension has been reported for copyright infringement and is, as a result, unavailable. The project has therefore been renamed (Link€dinSponsorBlock -> FeedSponsorBlock) to avoid future issues.
+> The Chrome extension has been reported for copyright infringement and is, as a result, unavailable for the moment. The project has therefore been renamed (Link€dinSponsorBlock -> FeedSponsorBlock) to avoid future issues.
 
 **Clean up your Linkedin feed and see only what matters.**
 
