@@ -1,5 +1,8 @@
 # LinkedinSponsorBlock
 
+> [!CAUTION]
+> The Chrome extension has been reported for copyright infringement and is, as a result, unavailable. A renaming effort is currently underway.
+
 **Clean up your Linkedin feed and see only what matters.**
 
 Tired of sponsored posts, suggested content, or partner promotions cluttering your feed? **LinkedinSponsorBlock** automatically removes these "promotion" posts, giving you a cleaner, more productive Linkedin experience.
