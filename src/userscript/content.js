@@ -6,7 +6,7 @@ import { SETTINGS_KEYS, DEFAULT_SETTINGS } from '../shared/settings.js';
 import { createFloatingUI } from './ui.js';
 import { createUserscriptStorage, STORAGE_PREFIX } from './storage.js';
 import { createUrlWatcher } from './url-watcher.js';
-import { REMOTE_CONFIG_URL, applyRemoteConfig } from '../shared/remote-config.js';
+import { REMOTE_CONFIG_URLS, applyRemoteConfig } from '../shared/remote-config.js';
 import { createBlocker } from '../shared/blocker.js';
 
 // ==================== STORAGE ====================
@@ -326,7 +326,7 @@ function setRemoteDebugStatus(status) {
     }
 
     try {
-        pageWindow.__LinkedinSponsorBlockRemote = payload;
+        pageWindow.__FeedSponsorBlockRemote = payload;
     } catch {
         /* ignored */
     }
@@ -353,6 +353,60 @@ async function setUserscriptValue(key, value) {
     }
 }
 
+function fetchRemoteConfigFromUrl(request, url) {
+    return new Promise((resolve, reject) => {
+        setRemoteDebugStatus({ phase: 'fetching', url });
+        logger.info(`Fetching remote config: ${url}`);
+        request({
+            method: 'GET',
+            url,
+            timeout: 5000,
+            onload(res) {
+                setRemoteDebugStatus({ phase: 'response', status: res.status });
+                logger.info(`Remote config response status: ${res.status}`);
+                try {
+                    resolve(res.status === 200 ? JSON.parse(res.responseText) : null);
+                } catch (err) {
+                    setRemoteDebugStatus({ phase: 'parse-failed', error: String(err) });
+                    logger.warn('Remote config response JSON parse failed', err);
+                    resolve(null);
+                }
+            },
+            onerror() {
+                setRemoteDebugStatus({ phase: 'request-error' });
+                reject(new Error('GM_xmlhttpRequest failed'));
+            },
+            ontimeout() {
+                setRemoteDebugStatus({ phase: 'request-timeout' });
+                reject(new Error('GM_xmlhttpRequest timeout'));
+            },
+        });
+    });
+}
+
+// Tries every known remote-config location: the repository was renamed, and older
+// userscript builds only know the previous one.
+async function fetchRemoteConfigViaUserscript() {
+    const request =
+        (typeof GM_xmlhttpRequest !== 'undefined' && GM_xmlhttpRequest) ||
+        (typeof GM !== 'undefined' && GM.xmlHttpRequest);
+
+    if (!request) {
+        setRemoteDebugStatus({ phase: 'no-request-api' });
+        throw new Error('No userscript HTTP request API available');
+    }
+
+    for (const url of REMOTE_CONFIG_URLS) {
+        try {
+            const remote = await fetchRemoteConfigFromUrl(request, url);
+            if (remote) return remote;
+        } catch (err) {
+            logger.warn(`Remote config request failed for ${url}`, err);
+        }
+    }
+    return null;
+}
+
 function start() {
     // Verbose first: either toggle alone must keep logging active, and this avoids
     // the "logging is disabled" message when only detailed logging is enabled.
@@ -368,45 +422,7 @@ function start() {
                 setRemoteDebugStatus({ phase: 'stored', key });
             },
         },
-        () =>
-            new Promise((resolve, reject) => {
-                const request =
-                    (typeof GM_xmlhttpRequest !== 'undefined' && GM_xmlhttpRequest) ||
-                    (typeof GM !== 'undefined' && GM.xmlHttpRequest);
-
-                if (!request) {
-                    setRemoteDebugStatus({ phase: 'no-request-api' });
-                    reject(new Error('No userscript HTTP request API available'));
-                    return;
-                }
-
-                setRemoteDebugStatus({ phase: 'fetching', url: REMOTE_CONFIG_URL });
-                logger.info(`Fetching remote config: ${REMOTE_CONFIG_URL}`);
-                request({
-                    method: 'GET',
-                    url: REMOTE_CONFIG_URL,
-                    timeout: 5000,
-                    onload(res) {
-                        setRemoteDebugStatus({ phase: 'response', status: res.status });
-                        logger.info(`Remote config response status: ${res.status}`);
-                        try {
-                            resolve(res.status === 200 ? JSON.parse(res.responseText) : null);
-                        } catch (err) {
-                            setRemoteDebugStatus({ phase: 'parse-failed', error: String(err) });
-                            logger.warn('Remote config response JSON parse failed', err);
-                            resolve(null);
-                        }
-                    },
-                    onerror() {
-                        setRemoteDebugStatus({ phase: 'request-error' });
-                        reject(new Error('GM_xmlhttpRequest failed'));
-                    },
-                    ontimeout() {
-                        setRemoteDebugStatus({ phase: 'request-timeout' });
-                        reject(new Error('GM_xmlhttpRequest timeout'));
-                    },
-                });
-            }),
+        () => fetchRemoteConfigViaUserscript(),
     );
     if (state.ui) {
         state.ui.destroy();

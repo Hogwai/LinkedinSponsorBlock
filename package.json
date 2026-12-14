@@ -1,5 +1,5 @@
 {
-    "name": "linkedin-sponsor-block",
+    "name": "feed-sponsor-block",
     "private": true,
     "type": "module",
     "engines": {

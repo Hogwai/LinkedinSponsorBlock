@@ -57,7 +57,7 @@ describe('setEnabled', () => {
         logger.setEnabled(false);
         expect(spy).toHaveBeenCalledTimes(1);
         expect(spy).toHaveBeenCalledWith(
-            '[LinkedinSponsorBlock] Logging is disabled. Enable it from the settings to see logs.',
+            '[FeedSponsorBlock] Logging is disabled. Enable it from the settings to see logs.',
         );
 
         logger.setEnabled(false);
@@ -133,8 +133,8 @@ describe('independent toggles', () => {
         const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
         logger.info('hello');
         logger.warn('careful');
-        expect(logSpy).toHaveBeenCalledWith('[LinkedinSponsorBlock] hello');
-        expect(warnSpy).toHaveBeenCalledWith('[LinkedinSponsorBlock] careful');
+        expect(logSpy).toHaveBeenCalledWith('[FeedSponsorBlock] hello');
+        expect(warnSpy).toHaveBeenCalledWith('[FeedSponsorBlock] careful');
         logSpy.mockRestore();
         warnSpy.mockRestore();
     });
@@ -192,7 +192,7 @@ describe('log', () => {
         // Fire the callback manually
         idleCb({ didTimeout: false, timeRemaining: () => 0 });
 
-        expect(groupCollapsed).toHaveBeenCalledWith('[LinkedinSponsorBlock] 2 hidden');
+        expect(groupCollapsed).toHaveBeenCalledWith('[FeedSponsorBlock] 2 hidden');
         expect(debug).toHaveBeenCalledWith('msg1');
         expect(debug).toHaveBeenCalledWith('msg2');
         expect(groupEnd).toHaveBeenCalled();
@@ -219,7 +219,7 @@ describe('info', () => {
         const spy = vi.spyOn(console, 'log').mockImplementation(() => {});
         logger.setEnabled(true);
         logger.info('hello');
-        expect(spy).toHaveBeenCalledWith('[LinkedinSponsorBlock] hello');
+        expect(spy).toHaveBeenCalledWith('[FeedSponsorBlock] hello');
         spy.mockRestore();
     });
 });
@@ -236,7 +236,7 @@ describe('warn', () => {
         const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
         logger.setEnabled(true);
         logger.warn('something went wrong');
-        expect(spy).toHaveBeenCalledWith('[LinkedinSponsorBlock] something went wrong');
+        expect(spy).toHaveBeenCalledWith('[FeedSponsorBlock] something went wrong');
         spy.mockRestore();
     });
 
@@ -245,7 +245,7 @@ describe('warn', () => {
         const err = new Error('test error');
         logger.setEnabled(true);
         logger.warn('error occurred', err);
-        expect(spy).toHaveBeenCalledWith('[LinkedinSponsorBlock] error occurred', err);
+        expect(spy).toHaveBeenCalledWith('[FeedSponsorBlock] error occurred', err);
         spy.mockRestore();
     });
 });

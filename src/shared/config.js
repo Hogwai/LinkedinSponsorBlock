@@ -123,11 +123,11 @@ export const CONFIG = {
         NOTIFICATION: 300,
     },
     REVIEW_URLS: {
-        chrome: 'https://chromewebstore.google.com/detail/linkedin-sponsor-block/dmgglmnbmokkdocpamjkcgjfjceoocbh/reviews',
-        firefox: 'https://addons.mozilla.org/en-US/firefox/addon/linkedin-sponsor-block/reviews/',
-        userscript: 'https://greasyfork.org/fr/scripts/546877-linkedin-sponsor-block/feedback',
+        chrome: 'https://chromewebstore.google.com/detail/feed-sponsor-block/reviews',
+        firefox: 'https://addons.mozilla.org/en-US/firefox/addon/feed-sponsor-block/reviews/',
+        userscript: 'https://greasyfork.org/fr/scripts/546877-feed-sponsor-block/feedback',
     },
-    GITHUB_URL: 'https://github.com/Hogwai/LinkedinSponsorBlock',
+    GITHUB_URL: 'https://github.com/Hogwai/FeedSponsorBlock',
     FEEDBACK_URL: 'https://tally.so/r/QKrO28',
     REVIEW_THRESHOLD_DAYS: 7,
 };
@@ -139,7 +139,7 @@ export function getActiveProfile() {
 export function applyLayout(profileName) {
     const profile = CONFIG.profiles[profileName];
     if (!profile) {
-        console.warn(`[LinkedinSponsorBlock] Unknown layout profile: ${profileName}`);
+        console.warn(`[FeedSponsorBlock] Unknown layout profile: ${profileName}`);
         return false;
     }
 

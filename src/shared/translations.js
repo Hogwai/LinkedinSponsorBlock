@@ -1,6 +1,6 @@
 export const TRANSLATIONS = {
     en: {
-        title: 'Linkedin Sponsor Block',
+        title: 'Feed Sponsor Block',
         enabled: 'Enabled',
         discreetMode: 'Discreet mode',
         extensionEnabled: 'Extension enabled',
@@ -53,7 +53,7 @@ export const TRANSLATIONS = {
         statsTitle: 'Statistics',
     },
     fr: {
-        title: 'Linkedin Sponsor Block',
+        title: 'Feed Sponsor Block',
         enabled: 'Activé',
         discreetMode: 'Mode discret',
         extensionEnabled: 'Extension activée',
@@ -106,7 +106,7 @@ export const TRANSLATIONS = {
         statsTitle: 'Statistiques',
     },
     es: {
-        title: 'Linkedin Sponsor Block',
+        title: 'Feed Sponsor Block',
         enabled: 'Activado',
         discreetMode: 'Modo discreto',
         extensionEnabled: 'Extensión activada',
@@ -159,7 +159,7 @@ export const TRANSLATIONS = {
         statsTitle: 'Estadísticas',
     },
     pt: {
-        title: 'Linkedin Sponsor Block',
+        title: 'Feed Sponsor Block',
         enabled: 'Ativado',
         discreetMode: 'Modo discreto',
         extensionEnabled: 'Extensão ativada',
@@ -212,7 +212,7 @@ export const TRANSLATIONS = {
         statsTitle: 'Estatísticas',
     },
     de: {
-        title: 'Linkedin Sponsor Block',
+        title: 'Feed Sponsor Block',
         enabled: 'Aktiviert',
         discreetMode: 'Diskreter Modus',
         extensionEnabled: 'Erweiterung aktiviert',
@@ -265,7 +265,7 @@ export const TRANSLATIONS = {
         statsTitle: 'Statistiken',
     },
     it: {
-        title: 'Linkedin Sponsor Block',
+        title: 'Feed Sponsor Block',
         enabled: 'Attivato',
         discreetMode: 'Modalità discreta',
         extensionEnabled: 'Estensione attivata',
@@ -318,7 +318,7 @@ export const TRANSLATIONS = {
         statsTitle: 'Statistiche',
     },
     hi: {
-        title: 'Linkedin Sponsor Block',
+        title: 'Feed Sponsor Block',
         enabled: 'सक्रिय',
         discreetMode: 'विवेकपूर्ण मोड',
         extensionEnabled: 'एक्सटेंशन सक्रिय',
@@ -371,7 +371,7 @@ export const TRANSLATIONS = {
         statsTitle: 'आंकड़े',
     },
     ar: {
-        title: 'Linkedin Sponsor Block',
+        title: 'Feed Sponsor Block',
         enabled: 'مفعّل',
         discreetMode: 'الوضع الخفي',
         extensionEnabled: 'الإضافة مفعّلة',
@@ -424,7 +424,7 @@ export const TRANSLATIONS = {
         statsTitle: 'الإحصائيات',
     },
     zh: {
-        title: 'Linkedin Sponsor Block',
+        title: 'Feed Sponsor Block',
         enabled: '已启用',
         discreetMode: '低调模式',
         extensionEnabled: '扩展已启用',
@@ -476,7 +476,7 @@ export const TRANSLATIONS = {
         statsTitle: '统计',
     },
     ja: {
-        title: 'Linkedin Sponsor Block',
+        title: 'Feed Sponsor Block',
         enabled: '有効',
         discreetMode: '控えめモード',
         extensionEnabled: '拡張機能が有効',

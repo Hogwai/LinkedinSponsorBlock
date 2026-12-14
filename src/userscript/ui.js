@@ -593,8 +593,8 @@ function createDOM() {
         {
             class: 'lsb-fab',
             id: 'lsb-fab',
-            title: 'Linkedin Sponsor Block',
-            'aria-label': 'Linkedin Sponsor Block',
+            title: 'Feed Sponsor Block',
+            'aria-label': 'Feed Sponsor Block',
         },
         fabIcon,
         el('span', { class: 'lsb-badge', id: 'lsb-badge' }),
@@ -615,7 +615,7 @@ function createDOM() {
         el(
             'div',
             { class: 'lsb-header' },
-            el('span', { class: 'lsb-title', 'data-t': 'title' }, 'Linkedin Sponsor Block'),
+            el('span', { class: 'lsb-title', 'data-t': 'title' }, 'Feed Sponsor Block'),
             el(
                 'button',
                 { class: 'lsb-close', id: 'lsb-close', 'data-t-aria': 'dismiss' },
@@ -814,7 +814,7 @@ export function createFloatingUI({
     getCounters,
 }) {
     const host = document.createElement('div');
-    host.id = 'linkedin-sponsor-block';
+    host.id = 'feed-sponsor-block';
     host.classList.add('pos-' + (settings.position || 'br'));
     const shadow = host.attachShadow({ mode: 'closed' });
     const styleEl = document.createElement('style');
@@ -923,7 +923,7 @@ export function createFloatingUI({
 
     // Support section - always visible
     reviewLinkEl.href = settings.reviewUrl || '#';
-    githubLinkEl.href = settings.githubUrl || 'https://github.com/Hogwai/LinkedinSponsorBlock';
+    githubLinkEl.href = settings.githubUrl || 'https://github.com/Hogwai/FeedSponsorBlock';
 
     function updateFeedbackLink() {
         const params = new URLSearchParams({
@@ -951,7 +951,7 @@ export function createFloatingUI({
     const bannerGithubLink = $('lsb-github-banner-link');
     const dismissBtn = $('lsb-dismiss-banner');
     bannerReviewLink.href = settings.reviewUrl || '#';
-    bannerGithubLink.href = settings.githubUrl || 'https://github.com/Hogwai/LinkedinSponsorBlock';
+    bannerGithubLink.href = settings.githubUrl || 'https://github.com/Hogwai/FeedSponsorBlock';
     if (settings.installDate && !settings.reviewBannerDismissed) {
         const daysSinceInstall = (Date.now() - settings.installDate) / (1000 * 60 * 60 * 24);
         if (daysSinceInstall >= (settings.reviewThresholdDays || 7)) {

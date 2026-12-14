@@ -12,7 +12,7 @@ body:
       id: type
       attributes:
           label: Installation Type
-          description: How are you using LinkedinSponsorBlock?
+          description: How are you using Feed Sponsor Block?
           options:
               - Chrome Extension
               - Firefox Extension

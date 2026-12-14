@@ -48,12 +48,12 @@ jobs:
 
             - name: Verify builds
               run: |
-                  test -f dist/LinkedinSponsorBlock.user.js || exit 1
-                  test -f dist/chrome/LinkedinSponsorBlock.user.js || exit 1
+                  test -f dist/FeedSponsorBlock.user.js || exit 1
+                  test -f dist/chrome/FeedSponsorBlock.user.js || exit 1
                   test -f dist/chrome/background.js || exit 1
                   test -f dist/chrome/popup.js || exit 1
                   test -f dist/chrome/manifest.json || exit 1
-                  test -f dist/firefox/LinkedinSponsorBlock.user.js || exit 1
+                  test -f dist/firefox/FeedSponsorBlock.user.js || exit 1
                   test -f dist/firefox/background.js || exit 1
                   test -f dist/firefox/popup.js || exit 1
                   test -f dist/firefox/manifest.json || exit 1

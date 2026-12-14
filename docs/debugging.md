@@ -17,7 +17,7 @@ Open the popup and enable **Enable simple logging**, then open the browser conso
 Logs are collected in a collapsed group, so they do not flood the console:
 
 ```text
-[LinkedinSponsorBlock] 12 hidden
+[FeedSponsorBlock] 12 hidden
 Suggested post hidden: "Post du fil d'actualite..."
 ```
 
@@ -32,7 +32,7 @@ The two toggles are independent, so either one produces logs. Simple logging tel
 Every decision now carries the reason that triggered it, and the posts that were kept are printed too:
 
 ```text
-[LinkedinSponsorBlock] 12 log(s)
+[FeedSponsorBlock] 12 log(s)
 Suggested post hidden [keyword-exact kw="post sponsorise" el="Post sponsorise"]: "..."
 Suggested post hidden [keyword-substring kw="suivi par" el="Suivi par Alice Martin"]: "..."
 Suggested post hidden [child-selector div[data-lazy-mount-id]:not(:has(hr[role="presentation"])) h2 + div :is(...)]: "..."
@@ -197,7 +197,7 @@ The build with the bypass is the one to load when you want to test a detection c
 The userscript writes the remote-config fetch status to two places:
 
 - `localStorage.getItem('lsb_remote_status')`: JSON payload with the phase, the HTTP status or error, and a timestamp;
-- `window.__LinkedinSponsorBlockRemote`: the same payload on the page window.
+- `window.__FeedSponsorBlockRemote`: the same payload on the page window.
 
 The `phase` field tells you where it stopped: `fetching`, `response`, `stored`, `parse-failed`, `request-error`, `request-timeout`, `no-request-api`, or `local-storage-set-failed`.
 

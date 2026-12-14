@@ -1,5 +1,5 @@
 {
-  "chrome": "1.1.18",
-  "firefox": "1.3.21",
-  "userscript": "1.2.21"
+  "chrome": "1.2.0",
+  "firefox": "1.4.0",
+  "userscript": "1.3.0"
 }

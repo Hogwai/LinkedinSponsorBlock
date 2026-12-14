@@ -38,8 +38,8 @@ const contentIntro =
 
 // ==================== Userscript banner ====================
 const userscriptBanner = `// ==UserScript==
-// @name            Linkedin Sponsor Block
-// @namespace       https://github.com/Hogwai/LinkedinSponsorBlock/
+// @name            Feed Sponsor Block
+// @namespace       https://github.com/Hogwai/FeedSponsorBlock/
 // @version         ${version}
 // @description:en  Remove sponsored posts, suggestions, and partner content on linkedin.com
 // @description:fr  Supprime les publications sponsorisées, les suggestions et le contenu en partenariat sur linkedin.com
@@ -52,8 +52,8 @@ const userscriptBanner = `// ==UserScript==
 // @noframes
 // @license         MIT
 // @description Remove sponsored posts, suggestions, and partner content on linkedin.com
-// @downloadURL https://update.greasyfork.org/scripts/546877/Linkedin%20Sponsor%20Block.user.js
-// @updateURL https://update.greasyfork.org/scripts/546877/Linkedin%20Sponsor%20Block.meta.js
+// @downloadURL https://update.greasyfork.org/scripts/546877/Feed%20Sponsor%20Block.user.js
+// @updateURL https://update.greasyfork.org/scripts/546877/Feed%20Sponsor%20Block.meta.js
 // ==/UserScript==
 `;
 
@@ -88,7 +88,7 @@ const chromeBundles = [
     {
         input: 'src/extension/content.js',
         output: {
-            file: 'dist/chrome/LinkedinSponsorBlock.user.js',
+            file: 'dist/chrome/FeedSponsorBlock.user.js',
             format: 'iife',
             intro: contentIntro,
         },
@@ -114,7 +114,7 @@ const firefoxBundles = [
     {
         input: 'src/extension/content.js',
         output: {
-            file: 'dist/firefox/LinkedinSponsorBlock.user.js',
+            file: 'dist/firefox/FeedSponsorBlock.user.js',
             format: 'iife',
             intro: contentIntro,
         },
@@ -140,7 +140,7 @@ const userscriptBundles = [
     {
         input: 'src/userscript/content.js',
         output: {
-            file: 'dist/LinkedinSponsorBlock.user.js',
+            file: 'dist/FeedSponsorBlock.user.js',
             format: 'iife',
             banner: userscriptBanner,
             intro: `${contentIntro}const __VERSION__ = '${version}';`,
