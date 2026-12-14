@@ -1,13 +1,13 @@
-# LinkedinSponsorBlock
+# Feed Sponsor Block
 
 **Clean up your Linkedin feed and see only what matters.**
 
-Tired of sponsored posts, suggested content, or partner promotions cluttering your feed? **LinkedinSponsorBlock** automatically removes these "promotion" posts, giving you a cleaner, more productive Linkedin experience.
+Tired of sponsored posts, suggested content, or partner promotions cluttering your feed? **Feed Sponsor Block** automatically removes these "promotion" posts, giving you a cleaner, more productive Linkedin experience.
 
 These posts look like regular updates but are labeled **"Promotion."** Even standard ad blockers often miss them, this extension catches and hides them silently.
 
 > **Note:** LinkedIn frequently updates its layout and DOM structure, which can temporarily affect the extension's ability to detect and hide sponsored and suggested posts. If the extension stops working suddenly, it may be due to a LinkedIn update.
-Please check for extension updates or report the issue on [GitHub](https://github.com/Hogwai/LinkedinSponsorBlock/issues) or [here](https://tally.so/r/QKrO28).
+Please check for extension updates or report the issue on [GitHub](https://github.com/Hogwai/FeedSponsorBlock/issues) or [here](https://tally.so/r/QKrO28).
 
 ## Table of Contents
 
@@ -20,7 +20,7 @@ Please check for extension updates or report the issue on [GitHub](https://githu
 - [Detailed Installation Guide](#-detailed-installation-guide)
   - [Prerequisites](#prerequisites)
   - [Installing a userscript manager](#installing-a-userscript-manager)
-  - [Installing the script](#installing-the-linkedinsponsorblock-script)
+  - [Installing the script](#installing-the-feedsponsorblock-script)
   - [Usage](#usage)
   - [Troubleshooting](#troubleshooting)
 - [Support](#support)
@@ -35,19 +35,19 @@ Please check for extension updates or report the issue on [GitHub](https://githu
 
 | English | Français |
 |:-------:|:--------:|
-| ![Popup English](img/linkedin_sponsor_block_home_page_en.png) | ![Popup Français](img/linkedin_sponsor_block_home_page_fr.png) |
+| ![Popup English](img/feed_sponsor_block_home_page_en.png) | ![Popup Français](img/feed_sponsor_block_home_page_fr.png) |
 
 ### Settings
 
 | English | Français |
 |:-------:|:--------:|
-| ![Settings English](img/linkedin_sponsor_block_settings_en.png) | ![Settings Français](img/linkedin_sponsor_block_settings_fr.png) |
+| ![Settings English](img/feed_sponsor_block_settings_en.png) | ![Settings Français](img/feed_sponsor_block_settings_fr.png) |
 
 ### Userscript
 
 | English | Français |
 |:-------:|:--------:|
-| ![Userscript English](img/linkedin_sponsor_block_userscript_en.png) | ![Userscript Français](img/linkedin_sponsor_block_userscript_fr.png) |
+| ![Userscript English](img/feed_sponsor_block_userscript_en.png) | ![Userscript Français](img/feed_sponsor_block_userscript_fr.png) |
 
 </details>
 
@@ -72,25 +72,25 @@ Choose your preferred installation method:
 
 ### 🌐 Google Chrome & Chromium-based browsers
 
-Available on the [Chrome Web Store](https://chromewebstore.google.com/detail/linkedin-sponsor-block/dmgglmnbmokkdocpamjkcgjfjceoocbh) for Chrome and all Chromium-based browsers:
+Available on the [Chrome Web Store](https://chromewebstore.google.com/detail/feed-sponsor-block) for Chrome and all Chromium-based browsers:
 
-<a href="https://chromewebstore.google.com/detail/linkedin-sponsor-block/dmgglmnbmokkdocpamjkcgjfjceoocbh" target="_blank"><img src="https://user-images.githubusercontent.com/585534/107280622-91a8ea80-6a26-11eb-8d07-77c548b28665.png" alt="Get Linkedin Sponsor Block for Chrome" height="60"></a>
+<a href="https://chromewebstore.google.com/detail/feed-sponsor-block" target="_blank"><img src="https://user-images.githubusercontent.com/585534/107280622-91a8ea80-6a26-11eb-8d07-77c548b28665.png" alt="Get Feed Sponsor Block for Chrome" height="60"></a>
 
-[![Microsoft Edge](https://custom-icon-badges.demolab.com/badge/Microsoft%20Edge-2771D8?logo=edge-white&logoColor=white)](https://chromewebstore.google.com/detail/linkedin-sponsor-block/dmgglmnbmokkdocpamjkcgjfjceoocbh)
-[![Brave](https://img.shields.io/badge/Brave-FB542B?logo=Brave&logoColor=white)](https://chromewebstore.google.com/detail/linkedin-sponsor-block/dmgglmnbmokkdocpamjkcgjfjceoocbh)
-[![Vivaldi](https://img.shields.io/badge/Vivaldi-EF3939?logo=Vivaldi&logoColor=white)](https://chromewebstore.google.com/detail/linkedin-sponsor-block/dmgglmnbmokkdocpamjkcgjfjceoocbh)
-[![Opera](https://img.shields.io/badge/Opera-FF1B2D?logo=Opera&logoColor=white)](https://chromewebstore.google.com/detail/linkedin-sponsor-block/dmgglmnbmokkdocpamjkcgjfjceoocbh)
-[![Arc](https://img.shields.io/badge/Arc-FCBFBD?logo=arc&logoColor=000)](https://chromewebstore.google.com/detail/linkedin-sponsor-block/dmgglmnbmokkdocpamjkcgjfjceoocbh)
+[![Microsoft Edge](https://custom-icon-badges.demolab.com/badge/Microsoft%20Edge-2771D8?logo=edge-white&logoColor=white)](https://chromewebstore.google.com/detail/feed-sponsor-block)
+[![Brave](https://img.shields.io/badge/Brave-FB542B?logo=Brave&logoColor=white)](https://chromewebstore.google.com/detail/feed-sponsor-block)
+[![Vivaldi](https://img.shields.io/badge/Vivaldi-EF3939?logo=Vivaldi&logoColor=white)](https://chromewebstore.google.com/detail/feed-sponsor-block)
+[![Opera](https://img.shields.io/badge/Opera-FF1B2D?logo=Opera&logoColor=white)](https://chromewebstore.google.com/detail/feed-sponsor-block)
+[![Arc](https://img.shields.io/badge/Arc-FCBFBD?logo=arc&logoColor=000)](https://chromewebstore.google.com/detail/feed-sponsor-block)
 
 ### 🦊 Firefox Extension
 
-<a href="https://addons.mozilla.org/en-US/firefox/addon/linkedin-sponsor-block/" target="_blank"><img src="https://user-images.githubusercontent.com/585534/107280546-7b9b2a00-6a26-11eb-8f9f-f95932f4bfec.png" alt="Get Linkedin Sponsor Block for Firefox" height="60"></a>
+<a href="https://addons.mozilla.org/en-US/firefox/addon/feed-sponsor-block/" target="_blank"><img src="https://user-images.githubusercontent.com/585534/107280546-7b9b2a00-6a26-11eb-8f9f-f95932f4bfec.png" alt="Get Feed Sponsor Block for Firefox" height="60"></a>
 
 ### 🔧 Userscript (Violentmonkey or Tampermonkey)
 
-<a href="https://greasyfork.org/fr/scripts/546877-linkedinsponsorblock" target="_blank"><img src="https://img.shields.io/badge/Install%20from-Greasyfork-990000?style=for-the-badge" alt="Install from Greasyfork"></a>
+<a href="https://greasyfork.org/fr/scripts/546877-feedsponsorblock" target="_blank"><img src="https://img.shields.io/badge/Install%20from-Greasyfork-990000?style=for-the-badge" alt="Install from Greasyfork"></a>
 
-<a href="https://github.com/Hogwai/LinkedinSponsorBlock/releases/download/userscript-v1.2.21/LinkedinSponsorBlock.user.js" target="_blank"><img src="https://img.shields.io/badge/Install%20from-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="Install from GitHub"></a>
+<a href="https://github.com/Hogwai/FeedSponsorBlock/releases/download/userscript-v1.3.0/FeedSponsorBlock.user.js" target="_blank"><img src="https://img.shields.io/badge/Install%20from-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="Install from GitHub"></a>
 
 ---
 
@@ -113,21 +113,21 @@ Available on the [Chrome Web Store](https://chromewebstore.google.com/detail/lin
   - Firefox: Go to [Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/violentmonkey/) and click "Add to Firefox"
 - **Other browsers**: Search for "Violentmonkey" or "Tampermonkey" in your browser's extension store.
 
-#### Installing the LinkedinSponsorBlock script
+#### Installing the Feed Sponsor Block script
 
 ##### From Greasyfork
 
-- Go to the script page: [LinkedinSponsorBlock](https://greasyfork.org/fr/scripts/546877-linkedinsponsorblock)
+- Go to the script page: [Feed Sponsor Block](https://greasyfork.org/fr/scripts/546877-feedsponsorblock)
 - Click "Install this script" and confirm
 
 ##### From GitHub
 
-- Click here: [LinkedinSponsorBlock.user.js](https://github.com/Hogwai/LinkedinSponsorBlock/releases/download/userscript-v1.2.21/LinkedinSponsorBlock.user.js) to install directly
-- Or browse the userscript releases: [Releases](https://github.com/Hogwai/LinkedinSponsorBlock/releases?q=userscript&expanded=true)
+- Click here: [FeedSponsorBlock.user.js](https://github.com/Hogwai/FeedSponsorBlock/releases/download/userscript-v1.3.0/FeedSponsorBlock.user.js) to install directly
+- Or browse the userscript releases: [Releases](https://github.com/Hogwai/FeedSponsorBlock/releases?q=userscript&expanded=true)
 
 ##### Verify that the script is enabled
 
-- In your userscript manager's dashboard, ensure that the `LinkedinSponsorBlock` script is enabled.
+- In your userscript manager's dashboard, ensure that the `Feed Sponsor Block` script is enabled.
 
 #### Usage
 
@@ -151,7 +151,7 @@ Available on the [Chrome Web Store](https://chromewebstore.google.com/detail/lin
 
 **Persistent issues?**
 
-- [Report an issue](https://tally.so/r/QKrO28) or open an issue via [GitHub](https://github.com/Hogwai/LinkedinSponsorBlock/issues), or try to update the script
+- [Report an issue](https://tally.so/r/QKrO28) or open an issue via [GitHub](https://github.com/Hogwai/FeedSponsorBlock/issues), or try to update the script
 
 ---
 
@@ -161,9 +161,9 @@ Found this project useful? Consider supporting its development:
 
 - ⭐ Star this repository
 - 💬 Leave a review:
-  - [Chrome Web Store](https://chromewebstore.google.com/detail/linkedin-sponsor-block/dmgglmnbmokkdocpamjkcgjfjceoocbh/reviews)
-  - [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/linkedin-sponsor-block/reviews/)
-  - [Greasyfork](https://greasyfork.org/fr/scripts/546877-linkedin-sponsor-block/feedback)
+  - [Chrome Web Store](https://chromewebstore.google.com/detail/feed-sponsor-block/reviews)
+  - [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/feed-sponsor-block/reviews/)
+  - [Greasyfork](https://greasyfork.org/fr/scripts/546877-feed-sponsor-block/feedback)
 - 🐛 [Report an issue](https://tally.so/r/QKrO28)
 
 ## License

@@ -80,7 +80,7 @@ function makeUI(settings = {}, options = {}) {
 
     return {
         ui: tracked,
-        host: document.getElementById('linkedin-sponsor-block'),
+        host: document.getElementById('feed-sponsor-block'),
         onToggleHideFloatingUI,
         isFeedPage,
         callbacks,
@@ -377,9 +377,7 @@ describe('floating UI panel interactions', () => {
         lastShadowRoot.getElementById('lsb-fab').click();
         expect(getPanel().classList.contains('open')).toBe(true);
         ui.hide();
-        expect(ui ? document.getElementById('linkedin-sponsor-block').style.display : '').toBe(
-            'none',
-        );
+        expect(ui ? document.getElementById('feed-sponsor-block').style.display : '').toBe('none');
         expect(getPanel().classList.contains('open')).toBe(false);
         ui.destroy();
     });
@@ -554,9 +552,9 @@ describe('floating UI language and position', () => {
         langSelect.value = 'fr';
         langSelect.dispatchEvent(new Event('change', { bubbles: true }));
         expect(callbacks.onLanguageChange).toHaveBeenCalledWith('fr');
-        expect(
-            document.getElementById('linkedin-sponsor-block').classList.contains('lang-fr'),
-        ).toBe(true);
+        expect(document.getElementById('feed-sponsor-block').classList.contains('lang-fr')).toBe(
+            true,
+        );
         // Translated scan button from the French dictionary.
         expect(lastShadowRoot.getElementById('lsb-scan').textContent).toBe('Analyser maintenant');
         // Feedback link embeds the new language.
@@ -577,7 +575,7 @@ describe('floating UI language and position', () => {
         posSelect.value = POSITIONS.TOP_LEFT;
         posSelect.dispatchEvent(new Event('change', { bubbles: true }));
         expect(callbacks.onPositionChange).toHaveBeenCalledWith(POSITIONS.TOP_LEFT);
-        expect(document.getElementById('linkedin-sponsor-block').classList.contains('pos-tl')).toBe(
+        expect(document.getElementById('feed-sponsor-block').classList.contains('pos-tl')).toBe(
             true,
         );
         ui.destroy();
@@ -585,7 +583,7 @@ describe('floating UI language and position', () => {
 
     it('keeps the language class when the position changes', () => {
         const { ui } = makeUI({ language: 'ja', reviewBannerDismissed: true });
-        const host = document.getElementById('linkedin-sponsor-block');
+        const host = document.getElementById('feed-sponsor-block');
         expect(host.classList.contains('lang-ja')).toBe(true);
 
         const posSelect = lastShadowRoot.getElementById('lsb-position');
@@ -600,7 +598,7 @@ describe('floating UI language and position', () => {
     it('sets dir=rtl for Arabic', () => {
         const { ui } = makeUI({ language: 'ar', reviewBannerDismissed: true });
 
-        expect(document.getElementById('linkedin-sponsor-block').getAttribute('dir')).toBe('rtl');
+        expect(document.getElementById('feed-sponsor-block').getAttribute('dir')).toBe('rtl');
         ui.destroy();
     });
 
@@ -620,14 +618,14 @@ describe('floating UI language and position', () => {
             'Masquer',
         );
         expect(lastShadowRoot.getElementById('lsb-fab').getAttribute('aria-label')).toBe(
-            'Linkedin Sponsor Block',
+            'Feed Sponsor Block',
         );
         ui.destroy();
     });
 
     it('falls back to the bottom-right position when none is configured', () => {
         const { ui } = makeUI({ position: undefined });
-        expect(document.getElementById('linkedin-sponsor-block').classList.contains('pos-br')).toBe(
+        expect(document.getElementById('feed-sponsor-block').classList.contains('pos-br')).toBe(
             true,
         );
         expect(lastShadowRoot.getElementById('lsb-position').value).toBe('br');
@@ -651,13 +649,13 @@ describe('floating UI language and position', () => {
         const { ui } = makeUI({ reviewUrl: undefined, githubUrl: undefined }, {});
         expect(lastShadowRoot.getElementById('lsb-review-link').getAttribute('href')).toBe('#');
         expect(lastShadowRoot.getElementById('lsb-github-link').getAttribute('href')).toBe(
-            'https://github.com/Hogwai/LinkedinSponsorBlock',
+            'https://github.com/Hogwai/FeedSponsorBlock',
         );
         expect(lastShadowRoot.getElementById('lsb-review-banner-link').getAttribute('href')).toBe(
             '#',
         );
         expect(lastShadowRoot.getElementById('lsb-github-banner-link').getAttribute('href')).toBe(
-            'https://github.com/Hogwai/LinkedinSponsorBlock',
+            'https://github.com/Hogwai/FeedSponsorBlock',
         );
         ui.destroy();
     });

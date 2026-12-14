@@ -76,6 +76,6 @@ describe('createTranslator', () => {
     it('returns a function that translates keys', () => {
         const t = createTranslator('fr');
         expect(t('enabled')).toBe('Activé');
-        expect(t('title')).toBe('Linkedin Sponsor Block');
+        expect(t('title')).toBe('Feed Sponsor Block');
     });
 });

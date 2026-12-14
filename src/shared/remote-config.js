@@ -6,8 +6,14 @@ import { normalizeKeyword } from './keywords.js';
 // The build injects `var __NO_REMOTE_CONFIG__ = true;` into the bundle.
 const remoteConfigDisabled = typeof __NO_REMOTE_CONFIG__ !== 'undefined' && __NO_REMOTE_CONFIG__;
 
-export const REMOTE_CONFIG_URL =
-    'https://raw.githubusercontent.com/Hogwai/LinkedinSponsorBlock/main/remote-config.json';
+// The repository was renamed to drop the LINKEDIN mark, and raw.githubusercontent.com
+// does not redirect renamed repositories. Keep the previous location as a fallback so
+// builds published before the rename (and their `host_permissions`) keep working.
+export const REMOTE_CONFIG_URLS = [
+    'https://raw.githubusercontent.com/Hogwai/FeedSponsorBlock/main/remote-config.json',
+    'https://raw.githubusercontent.com/Hogwai/LinkedinSponsorBlock/main/remote-config.json',
+];
+export const REMOTE_CONFIG_URL = REMOTE_CONFIG_URLS[0];
 const STORAGE_KEY = 'lsb_remote_config';
 const SUPPORTED_VERSION = 2;
 const CATEGORIES = ['sponsored', 'suggested', 'recommended'];
@@ -178,12 +184,24 @@ async function fetchRemoteConfig(storage, fetcher) {
 }
 
 export async function fetchRemoteConfigJSON() {
-    const response = await fetch(REMOTE_CONFIG_URL, { signal: AbortSignal.timeout(5000) });
-    if (!response.ok) {
-        logger.warn(`Remote config request failed with status ${response.status}`);
-        return null;
+    let lastError = null;
+    for (const url of REMOTE_CONFIG_URLS) {
+        try {
+            const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
+            if (!response.ok) {
+                logger.warn(`Remote config request failed with status ${response.status}`);
+                continue;
+            }
+            return await response.json();
+        } catch (err) {
+            lastError = err;
+            logger.warn(`Remote config request failed for ${url}`, err);
+        }
     }
-    return await response.json();
+    // Surface transport/parse failures to the caller once every location failed;
+    // HTTP error statuses stay a soft failure (null), as before.
+    if (lastError) throw lastError;
+    return null;
 }
 
 export async function applyRemoteConfig(storage, fetcher) {

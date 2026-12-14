@@ -122,7 +122,7 @@ jobs:
             - name: Package Chrome extension
               run: |
                   cd dist/chrome
-                  zip -r ../../LinkedinSponsorBlock-chrome-${{ needs.detect-changes.outputs.chrome-version }}.zip .
+                  zip -r ../../FeedSponsorBlock-chrome-${{ needs.detect-changes.outputs.chrome-version }}.zip .
                   cd ../..
 
             - name: Create Chrome Release
@@ -145,7 +145,7 @@ jobs:
                       ### Changes
                       See commit history for details.
                   files: |
-                      LinkedinSponsorBlock-chrome-${{ needs.detect-changes.outputs.chrome-version }}.zip
+                      FeedSponsorBlock-chrome-${{ needs.detect-changes.outputs.chrome-version }}.zip
                   draft: false
                   prerelease: false
 
@@ -171,7 +171,7 @@ jobs:
             - name: Package Firefox extension
               run: |
                   cd dist/firefox
-                  zip -r ../../LinkedinSponsorBlock-firefox-${{ needs.detect-changes.outputs.firefox-version }}.zip .
+                  zip -r ../../FeedSponsorBlock-firefox-${{ needs.detect-changes.outputs.firefox-version }}.zip .
                   cd ../..
 
             - name: Create Firefox Release
@@ -195,7 +195,7 @@ jobs:
                       ### Changes
                       See commit history for details.
                   files: |
-                      LinkedinSponsorBlock-firefox-${{ needs.detect-changes.outputs.firefox-version }}.zip
+                      FeedSponsorBlock-firefox-${{ needs.detect-changes.outputs.firefox-version }}.zip
                   draft: false
                   prerelease: false
 
@@ -223,7 +223,7 @@ jobs:
             - name: Update README with new userscript link
               run: |
                   VERSION=${{ needs.detect-changes.outputs.userscript-version }}
-                  sed -i "s|https://github.com/Hogwai/LinkedinSponsorBlock/releases/download/userscript-v[^/]*/LinkedinSponsorBlock.user.js|https://github.com/Hogwai/LinkedinSponsorBlock/releases/download/userscript-v${VERSION}/LinkedinSponsorBlock.user.js|g" README.md
+                  sed -i "s|https://github.com/Hogwai/FeedSponsorBlock/releases/download/userscript-v[^/]*/FeedSponsorBlock.user.js|https://github.com/Hogwai/FeedSponsorBlock/releases/download/userscript-v${VERSION}/FeedSponsorBlock.user.js|g" README.md
 
                   # Check if there are changes
                   if git diff --quiet README.md; then
@@ -250,11 +250,11 @@ jobs:
                       1. Install [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/)
                       2. Click on the userscript file below to install it
 
-                      **Direct install link**: [LinkedinSponsorBlock.user.js](https://github.com/${{ github.repository }}/releases/download/userscript-v${{ needs.detect-changes.outputs.userscript-version }}/LinkedinSponsorBlock.user.js)
+                      **Direct install link**: [FeedSponsorBlock.user.js](https://github.com/${{ github.repository }}/releases/download/userscript-v${{ needs.detect-changes.outputs.userscript-version }}/FeedSponsorBlock.user.js)
 
                       ### Changes
                       See commit history for details.
                   files: |
-                      dist/LinkedinSponsorBlock.user.js
+                      dist/FeedSponsorBlock.user.js
                   draft: false
                   prerelease: false

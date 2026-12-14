@@ -43,7 +43,7 @@ case "$PLATFORM" in
       exit 1
     fi
 
-    OUTFILE="LinkedinSponsorBlock-chrome-${VERSION}.zip"
+    OUTFILE="FeedSponsorBlock-chrome-${VERSION}.zip"
     rm -f "$OUTFILE"
 
     echo "📦 Creating Chrome archive (v${VERSION})..."

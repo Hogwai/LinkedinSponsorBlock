@@ -48,7 +48,7 @@ export const logger = {
             if (!this._startupMessageShown) {
                 this._startupMessageShown = true;
                 console.log(
-                    '[LinkedinSponsorBlock] Logging is disabled. Enable it from the settings to see logs.',
+                    '[FeedSponsorBlock] Logging is disabled. Enable it from the settings to see logs.',
                 );
             }
         }
@@ -69,7 +69,7 @@ export const logger = {
             this._idleCallbackId = requestIdleCallback(
                 () => {
                     const kind = this.verbose ? 'log(s)' : 'hidden';
-                    console.groupCollapsed(`[LinkedinSponsorBlock] ${this.buffer.length} ${kind}`);
+                    console.groupCollapsed(`[FeedSponsorBlock] ${this.buffer.length} ${kind}`);
                     this.buffer.forEach((msg) => console.debug(msg));
                     console.groupEnd();
                     this.buffer = [];
@@ -83,15 +83,15 @@ export const logger = {
 
     info(message) {
         if (!this.isActive()) return;
-        console.log(`[LinkedinSponsorBlock] ${message}`);
+        console.log(`[FeedSponsorBlock] ${message}`);
     },
 
     warn(message, error) {
         if (!this.isActive()) return;
         if (error) {
-            console.warn(`[LinkedinSponsorBlock] ${message}`, error);
+            console.warn(`[FeedSponsorBlock] ${message}`, error);
         } else {
-            console.warn(`[LinkedinSponsorBlock] ${message}`);
+            console.warn(`[FeedSponsorBlock] ${message}`);
         }
     },
 };

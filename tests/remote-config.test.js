@@ -157,7 +157,7 @@ describe('fetchRemoteConfigJSON', () => {
 
         expect(result).toEqual(mockData);
         expect(globalThis.fetch).toHaveBeenCalledWith(
-            'https://raw.githubusercontent.com/Hogwai/LinkedinSponsorBlock/main/remote-config.json',
+            'https://raw.githubusercontent.com/Hogwai/FeedSponsorBlock/main/remote-config.json',
             expect.objectContaining({ signal: expect.any(AbortSignal) }),
         );
     });
@@ -172,6 +172,23 @@ describe('fetchRemoteConfigJSON', () => {
 
         expect(result).toBeNull();
         expect(logger.warn).toHaveBeenCalledWith('Remote config request failed with status 404');
+    });
+
+    it('falls back to the previous repository location when the first request fails', async () => {
+        const mockData = { key: 'value' };
+        globalThis.fetch = vi
+            .fn()
+            .mockResolvedValueOnce({ ok: false, status: 404 })
+            .mockResolvedValueOnce({ ok: true, json: async () => mockData });
+
+        const result = await remoteConfig.fetchRemoteConfigJSON();
+
+        expect(result).toEqual(mockData);
+        expect(globalThis.fetch).toHaveBeenCalledTimes(2);
+        expect(globalThis.fetch).toHaveBeenLastCalledWith(
+            'https://raw.githubusercontent.com/Hogwai/LinkedinSponsorBlock/main/remote-config.json',
+            expect.objectContaining({ signal: expect.any(AbortSignal) }),
+        );
     });
 });
 

@@ -3,7 +3,7 @@
     "name": "__MSG_extName__",
     "description": "__MSG_extDescription__",
     "default_locale": "en",
-    "homepage_url": "https://github.com/Hogwai/LinkedinSponsorBlock",
+    "homepage_url": "https://github.com/Hogwai/FeedSponsorBlock",
     "version": "1.3.0",
     "browser_specific_settings": {
         "gecko": {
@@ -23,7 +23,7 @@
         {
             "matches": ["https://*.linkedin.com/*"],
             "run_at": "document_idle",
-            "js": ["LinkedinSponsorBlock.user.js"]
+            "js": ["FeedSponsorBlock.user.js"]
         }
     ],
     "options_ui": {
@@ -31,7 +31,10 @@
         "open_in_tab": true
     },
     "permissions": ["activeTab", "webNavigation", "storage"],
-    "host_permissions": ["https://raw.githubusercontent.com/Hogwai/LinkedinSponsorBlock/*"],
+    "host_permissions": [
+        "https://raw.githubusercontent.com/Hogwai/FeedSponsorBlock/*",
+        "https://raw.githubusercontent.com/Hogwai/LinkedinSponsorBlock/*"
+    ],
     "background": {
         "scripts": ["background.js"]
     },
