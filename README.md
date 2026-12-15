@@ -23,7 +23,7 @@ Please check for extension updates or report the issue on [GitHub](https://githu
 - [Detailed Installation Guide](#-detailed-installation-guide)
   - [Prerequisites](#prerequisites)
   - [Installing a userscript manager](#installing-a-userscript-manager)
-  - [Installing the script](#installing-the-feedsponsorblock-script)
+  - [Installing the script](#installing-the-feed-sponsor-block-script)
   - [Usage](#usage)
   - [Troubleshooting](#troubleshooting)
 - [Support](#support)
@@ -75,15 +75,15 @@ Choose your preferred installation method:
 
 ### 🌐 Google Chrome & Chromium-based browsers
 
-Available on the [Chrome Web Store](https://chromewebstore.google.com/detail/feed-sponsor-block) for Chrome and all Chromium-based browsers:
+Available on the [Chrome Web Store](https://chromewebstore.google.com/detail/feed-sponsor-block/afekjaafgjmmcjgioplonjgpgkjnleeo) for Chrome and all Chromium-based browsers:
 
-<a href="https://chromewebstore.google.com/detail/feed-sponsor-block" target="_blank"><img src="https://user-images.githubusercontent.com/585534/107280622-91a8ea80-6a26-11eb-8d07-77c548b28665.png" alt="Get Feed Sponsor Block for Chrome" height="60"></a>
+<a href="https://chromewebstore.google.com/detail/feed-sponsor-block/afekjaafgjmmcjgioplonjgpgkjnleeo" target="_blank"><img src="https://user-images.githubusercontent.com/585534/107280622-91a8ea80-6a26-11eb-8d07-77c548b28665.png" alt="Get Feed Sponsor Block for Chrome" height="60"></a>
 
-[![Microsoft Edge](https://custom-icon-badges.demolab.com/badge/Microsoft%20Edge-2771D8?logo=edge-white&logoColor=white)](https://chromewebstore.google.com/detail/feed-sponsor-block)
-[![Brave](https://img.shields.io/badge/Brave-FB542B?logo=Brave&logoColor=white)](https://chromewebstore.google.com/detail/feed-sponsor-block)
-[![Vivaldi](https://img.shields.io/badge/Vivaldi-EF3939?logo=Vivaldi&logoColor=white)](https://chromewebstore.google.com/detail/feed-sponsor-block)
-[![Opera](https://img.shields.io/badge/Opera-FF1B2D?logo=Opera&logoColor=white)](https://chromewebstore.google.com/detail/feed-sponsor-block)
-[![Arc](https://img.shields.io/badge/Arc-FCBFBD?logo=arc&logoColor=000)](https://chromewebstore.google.com/detail/feed-sponsor-block)
+[![Microsoft Edge](https://custom-icon-badges.demolab.com/badge/Microsoft%20Edge-2771D8?logo=edge-white&logoColor=white)](https://chromewebstore.google.com/detail/feed-sponsor-block/afekjaafgjmmcjgioplonjgpgkjnleeo)
+[![Brave](https://img.shields.io/badge/Brave-FB542B?logo=Brave&logoColor=white)](https://chromewebstore.google.com/detail/feed-sponsor-block/afekjaafgjmmcjgioplonjgpgkjnleeo)
+[![Vivaldi](https://img.shields.io/badge/Vivaldi-EF3939?logo=Vivaldi&logoColor=white)](https://chromewebstore.google.com/detail/feed-sponsor-block/afekjaafgjmmcjgioplonjgpgkjnleeo)
+[![Opera](https://img.shields.io/badge/Opera-FF1B2D?logo=Opera&logoColor=white)](https://chromewebstore.google.com/detail/feed-sponsor-block/afekjaafgjmmcjgioplonjgpgkjnleeo)
+[![Arc](https://img.shields.io/badge/Arc-FCBFBD?logo=arc&logoColor=000)](https://chromewebstore.google.com/detail/feed-sponsor-block/afekjaafgjmmcjgioplonjgpgkjnleeo)
 
 ### 🦊 Firefox Extension
 
