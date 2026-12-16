@@ -1,7 +1,7 @@
 # Feed Sponsor Block
 
 > [!IMPORTANT]
-> Formerly LinkedinSponsorBlock, the project been renamed to avoid future DMCA issues.
+> Formerly LinkedinSponsorBlock, the project has been renamed to avoid future DMCA issues.
 
 **Clean up your Linkedin feed and see only what matters.**
 
